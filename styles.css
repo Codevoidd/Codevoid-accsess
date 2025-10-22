@@ -1,0 +1,56 @@
+:root{
+  --bg:#000; --fg:#e8e8e8; --muted:#9a9a9a; --accent:#e6c14a;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);
+  font-family:system-ui,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif;letter-spacing:.5px}
+.wrap{min-height:100%;display:grid;grid-template-rows:1fr auto}
+.sig{display:grid;place-items:center;padding:6vh 24px 2vh;text-align:center;gap:16px;animation:fadeIn 1200ms ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+h1{margin:0;font-size:clamp(18px,4.2vw,42px);text-transform:uppercase;letter-spacing:1.5px}
+.sub{color:var(--muted);font-size:clamp(12px,2.6vw,16px);margin:0 0 4px;opacity:.9}
+.muted{color:var(--muted)}
+.cta{display:inline-block;text-decoration:none;color:#000;background:var(--accent);
+  padding:10px 18px;border-radius:2px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  transition:filter .2s ease,transform .2s ease;user-select:none}
+.cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.hidden{display:none}
+.count{margin-top:8px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.f{display:grid;place-items:center;padding:24px;opacity:.5}
+.tiny{font-size:12px;letter-spacing:1px;text-transform:uppercase}
+
+/* Upright V symbol */
+.v-symbol{
+  position:relative;
+  width:clamp(120px,18vw,220px);
+  height:clamp(140px,22vw,260px);
+  filter:drop-shadow(0 0 22px rgba(230,193,74,.08));
+}
+.v-symbol::before,.v-symbol::after{
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:14%;
+  background:var(--accent);
+  box-shadow:0 0 24px rgba(230,193,74,.12);
+  transform-origin:50% 0%;
+  border-radius:1px;
+}
+.v-symbol::before{transform:translateX(-200%) rotate(24deg)}
+.v-symbol::after{transform:translateX(100%) rotate(-24deg)}
+
+/* Flicker */
+.fx-flicker{position:relative;overflow:hidden}
+.fx-flicker::before{
+  content:"";position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 2px, transparent 2px 4px);
+  mix-blend-mode:overlay;pointer-events:none;animation:scan 6s linear infinite
+}
+.fx-flicker::after{
+  content:"";position:fixed;inset:0;
+  background:radial-gradient(120% 120% at 50% 0%, rgba(255,255,255,.04), transparent 60%),
+             radial-gradient(100% 140% at 80% 10%, rgba(230,193,74,.05), transparent 55%);
+  pointer-events:none;animation:flick 3.6s steps(2,end) infinite
+}
+@keyframes scan{to{transform:translateY(4px)}}
+@keyframes flick{0%,8%,100%{opacity:.3}9%{opacity:.55}10%{opacity:.15}50%{opacity:.28}51%{opacity:.42}70%{opacity:.25}}
+@keyframes jitter{0%,100%{transform:translate(0,0)}50%{transform:translate(.2px,-.4px)}}
+.wrap,.v-symbol{animation:jitter 3.4s steps(2,end) infinite}
